@@ -148,7 +148,7 @@ export function AppShell({ customer, balance, children }: AppShellProps) {
               <Button asChild size="sm">
                 <Link href="/send">
                   <Send className="size-4" />
-                  Send money
+                  <span className="hidden sm:inline">Send money</span>
                 </Link>
               </Button>
             )}
