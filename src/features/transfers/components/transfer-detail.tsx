@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowLeft, CircleCheck, CircleX, Clock, Copy, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -60,18 +60,22 @@ export function TransferDetail({ initial, events, isSender }: TransferDetailProp
   const transfer = usePollWhilePending(initial);
   const [cancelError, setCancelError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const cancellingRef = useRef(false);
 
   const counterparty = transfer.direction === "SENT"
     ? transfer.recipientName
     : transfer.senderName;
 
   function handleCancel() {
+    if (cancellingRef.current) return;
+    cancellingRef.current = true;
     startTransition(async () => {
       const result = await cancelTransferAction(transfer.id);
       if (result.ok) {
         toast.success(`Transfer cancelled. USD ${result.data.total} refunded.`);
         setCancelError(null);
       } else {
+        cancellingRef.current = false;
         setCancelError(result.message);
       }
     });
@@ -85,7 +89,7 @@ export function TransferDetail({ initial, events, isSender }: TransferDetailProp
   return (
     <div className="space-y-6">
       {/* Back link */}
-      <Link href="/transfers" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <Link href="/transfers" prefetch={false} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" />
         Transfers
       </Link>

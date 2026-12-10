@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -49,6 +49,7 @@ export function SendMoneyForm({
 }: SendMoneyFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const submittingRef = useRef(false);
 
   const [step, setStep] = useState<"form" | "confirm">("form");
   const [recipientOpen, setRecipientOpen] = useState(false);
@@ -117,8 +118,10 @@ export function SendMoneyForm({
     })();
   }
 
-  function onSend() {
+  const onSend = useCallback(() => {
     if (!quote || !selectedRecipient) return;
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     startTransition(async () => {
       const result = await createTransferAction(
         customerId,
@@ -130,13 +133,14 @@ export function SendMoneyForm({
         toast.success(result.message);
         router.push(`/transfers/${result.data.id}`);
       } else {
+        submittingRef.current = false;
         setServerError(result.message);
         if (result.code !== "INSUFFICIENT_FUNDS") {
           setStep("form");
         }
       }
     });
-  }
+  }, [quote, selectedRecipient, customerId, form, idempotencyKey, router, startTransition]);
 
   if (step === "confirm" && quote && selectedRecipient) {
     return (
@@ -331,9 +335,14 @@ export function SendMoneyForm({
   );
 }
 
+function toCents(decimal: string): number {
+  const [whole = "0", frac = "0"] = decimal.split(".");
+  return parseInt(whole, 10) * 100 + parseInt(frac.padEnd(2, "0").slice(0, 2), 10);
+}
+
 function balanceAfter(balance: string, total: string): string {
-  const b = parseFloat(balance);
-  const t = parseFloat(total);
-  const result = b - t;
-  return result.toFixed(2);
+  const cents = toCents(balance) - toCents(total);
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(cents);
+  return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, "0")}`;
 }
