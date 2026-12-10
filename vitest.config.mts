@@ -9,7 +9,10 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   test: {
-    environment: "jsdom",
+    // node by default; component tests opt in with a @vitest-environment jsdom docblock
+    environment: "node",
+    // worker threads start faster than forked processes, notably on Windows
+    pool: "threads",
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.mjs"],
   },
