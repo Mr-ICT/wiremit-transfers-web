@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: "pnpm dev",
+        command: "npx next dev",
         url: "http://localhost:3000",
         reuseExistingServer: !process.env.CI,
       },

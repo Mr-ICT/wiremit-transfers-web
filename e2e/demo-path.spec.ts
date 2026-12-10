@@ -12,20 +12,23 @@ test("register → send 50.00 → see PENDING → see PAID", async ({ page }) =>
   await page.goto("/register");
   await page.getByLabel("Full name").fill("E2E Test User");
   await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(password);
+  await page.getByRole("textbox", { name: "Password" }).fill(password);
   await page.getByRole("button", { name: "Create account" }).click();
 
   // Should land on dashboard
-  await expect(page).toHaveURL(/\/dashboard/);
-  await expect(page.getByText(/Good (morning|afternoon|evening)/)).toBeVisible();
+  await expect(page).toHaveURL(/\/dashboard/, { timeout: 15_000 });
+  await expect(page.getByRole("heading", { name: /Good (morning|afternoon|evening)/ })).toBeVisible();
 
   // Go to send money
   await page.getByRole("link", { name: /Send money/i }).first().click();
   await expect(page).toHaveURL(/\/send/);
 
-  // Pick the first recipient
+  // Pick the first recipient from the dropdown
   await page.getByText("Choose a recipient").click();
-  await page.locator("[role='button'], button").filter({ hasText: /^(?!Choose)/ }).first().click();
+  // Wait for the dropdown to open and pick the first recipient entry
+  const recipientItem = page.locator("[class*='popover'] button, [class*='absolute'] button").first();
+  await recipientItem.waitFor({ timeout: 5_000 });
+  await recipientItem.click();
 
   // Enter amount
   await page.getByLabel("Amount").fill("50.00");
@@ -36,16 +39,18 @@ test("register → send 50.00 → see PENDING → see PAID", async ({ page }) =>
   // Click Review
   await page.getByRole("button", { name: "Review" }).click();
 
-  // Confirm step
-  await expect(page.getByText("Review transfer")).toBeVisible();
-  await page.getByRole("button", { name: /Send/ }).click();
+  // Confirm step — look for the "Review transfer" heading
+  await expect(page.getByText("Review transfer")).toBeVisible({ timeout: 5_000 });
+
+  // Click the Send button in the confirmation (it shows "Send USD ...")
+  await page.getByRole("button", { name: /^Send USD/ }).click();
 
   // Should redirect to transfer detail
-  await expect(page).toHaveURL(/\/transfers\//, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/transfers\/[a-f0-9-]+/, { timeout: 15_000 });
 
-  // Should see PENDING status
-  await expect(page.getByText("Pending")).toBeVisible();
+  // Should see PENDING status badge
+  await expect(page.locator("[data-slot='badge']", { hasText: "Pending" })).toBeVisible();
 
-  // Wait for settlement (up to 60s for real API, ~20s for mock)
-  await expect(page.getByText("Paid")).toBeVisible({ timeout: 60_000 });
+  // Wait for settlement (5s mock settlement + polling interval)
+  await expect(page.locator("[data-slot='badge']", { hasText: "Paid" })).toBeVisible({ timeout: 30_000 });
 });
