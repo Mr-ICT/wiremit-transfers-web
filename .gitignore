@@ -1,0 +1,48 @@
+# --- Local-only: Claude setup and design docs (kept on this machine, never committed) ---
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+.claude/
+.mcp.json
+.docs/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Dependencies ---
+node_modules/
+.pnpm-store/
+.pnp
+.pnp.*
+
+# --- Next.js and Vercel ---
+.next/
+out/
+build/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+# --- Tests and reports ---
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# --- Logs ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+*.swp
+*.pem
+.DS_Store
+Thumbs.db
