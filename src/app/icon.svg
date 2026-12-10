@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Static copy of the logo mark: --primary (emerald-500) and --primary-foreground (emerald-950) -->
+  <rect width="24" height="24" rx="6" fill="#00bc7d" />
+  <path d="M8 16 16 8M10 8h6v6" stroke="#002c22" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
