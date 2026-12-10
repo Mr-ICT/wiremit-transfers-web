@@ -7,7 +7,7 @@ export default function AppNotFound() {
     <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
       <p className="text-sm text-muted-foreground">Page not found.</p>
       <Button asChild variant="outline" size="sm">
-        <Link href="/dashboard">Go to dashboard</Link>
+        <Link href="/dashboard" prefetch={false}>Go to dashboard</Link>
       </Button>
     </div>
   );

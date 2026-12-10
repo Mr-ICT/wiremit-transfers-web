@@ -1,14 +1,27 @@
+import { redirect } from "next/navigation";
+
 import { apiGet } from "@/shared/api/http-client";
+import { isUnauthenticated } from "@/shared/api/errors";
 import { siteConfig } from "@/shared/config/site";
-import { requireSession } from "@/shared/session";
+import { clearSession, requireSession } from "@/shared/session";
 import type { Customer, Wallet } from "@/shared/types/api";
 
 import { AppShell } from "./app-shell";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const token = await requireSession();
-  const meRes = await apiGet<Customer>("/me", { token });
-  const customer = meRes.data;
+
+  let customer: Customer;
+  try {
+    const meRes = await apiGet<Customer>("/me", { token });
+    customer = meRes.data;
+  } catch (error) {
+    if (isUnauthenticated(error)) {
+      await clearSession();
+      redirect("/login");
+    }
+    throw error;
+  }
 
   let balance = customer.balance;
   try {

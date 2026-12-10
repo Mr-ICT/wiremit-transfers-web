@@ -56,7 +56,7 @@ export default async function DashboardPage() {
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-xl font-semibold">{greeting(customer.fullName)}</h1>
         <Button asChild size="sm">
-          <Link href="/send">
+          <Link href="/send" prefetch={false}>
             <Send className="size-4" />
             Send money
           </Link>
@@ -90,7 +90,7 @@ export default async function DashboardPage() {
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h2 className="text-sm font-medium">Recent transfers</h2>
           {transfers.length > 0 && (
-            <Link href="/transfers" className="text-xs text-primary hover:underline">
+            <Link href="/transfers" prefetch={false} className="text-xs text-primary hover:underline">
               View all
             </Link>
           )}
@@ -99,7 +99,7 @@ export default async function DashboardPage() {
           {transfers.length === 0 ? (
             <EmptyState message="No transfers yet">
               <Button asChild size="sm" variant="outline">
-                <Link href="/send">Send your first transfer</Link>
+                <Link href="/send" prefetch={false}>Send your first transfer</Link>
               </Button>
             </EmptyState>
           ) : (

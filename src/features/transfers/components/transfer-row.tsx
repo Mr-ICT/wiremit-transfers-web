@@ -21,6 +21,7 @@ export function TransferRow({ transfer }: TransferRowProps) {
   return (
     <Link
       href={`/transfers/${transfer.id}`}
+      prefetch={false}
       className="flex items-center gap-3 rounded-md px-2 py-2.5 hover:bg-muted/50 transition-colors"
     >
       <span className="flex size-8 items-center justify-center rounded-full bg-muted">

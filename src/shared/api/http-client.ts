@@ -7,7 +7,7 @@ import { invalidResponseError, networkError } from "./errors";
 
 // The only place in the app that calls the API.
 
-export const DEFAULT_TIMEOUT_MS = 10_000;
+export const DEFAULT_TIMEOUT_MS = 30_000;
 
 /** What the API accepts for X-Request-Id; anything else would be replaced by a generated id. */
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;

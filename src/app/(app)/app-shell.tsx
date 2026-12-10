@@ -91,7 +91,7 @@ export function AppShell({ customer, balance, children }: AppShellProps) {
                         isActive={active}
                         tooltip={item.label}
                       >
-                        <Link href={item.href}>
+                        <Link href={item.href} prefetch={false}>
                           <item.icon />
                           <span>{item.label}</span>
                         </Link>
@@ -146,7 +146,7 @@ export function AppShell({ customer, balance, children }: AppShellProps) {
             </span>
             {pathname !== "/send" && (
               <Button asChild size="sm">
-                <Link href="/send">
+                <Link href="/send" prefetch={false}>
                   <Send className="size-4" />
                   <span className="hidden sm:inline">Send money</span>
                 </Link>
