@@ -61,7 +61,7 @@ const validationFailed = {
       field: "amount",
       location: "body",
       code: "OUT_OF_RANGE",
-      message: "Amount must be between 10.00 and 1000.00 USD.",
+      message: "amount must be between 10.00 and 1000.00 USD.",
       context: { min: "10.00", max: "1000.00" },
     },
     {
@@ -168,7 +168,7 @@ describe("unpackEnvelope: errors", () => {
     expect(error.message).toBe("2 fields are invalid.");
     expect(error.requestId).toBe("req_7Hq2kL9x");
     expect(error.fieldErrors).toEqual({
-      amount: "Amount must be between 10.00 and 1000.00 USD.",
+      amount: "amount must be between 10.00 and 1000.00 USD.",
       recipientId: "recipientId must be a UUID.",
     });
     expect(error.errors[0]).toEqual(validationFailed.errors[0]);
@@ -201,7 +201,7 @@ describe("unpackEnvelope: errors", () => {
     expect(error.message).toBe(message);
   });
 
-  it("keeps the first message when a field has several errors", () => {
+  it("keeps the first message should a field ever repeat", () => {
     const error = thrown(() =>
       unpackEnvelope(400, {
         ...validationFailed,
@@ -214,23 +214,87 @@ describe("unpackEnvelope: errors", () => {
     expect(error.fieldErrors).toEqual({ amount: "first" });
   });
 
-  it("accepts a header field error without context", () => {
+  it("keys a header field error by its lower-case name, as sent", () => {
     const error = thrown(() =>
       unpackEnvelope(400, {
         ...validationFailed,
         code: "IDEMPOTENCY_KEY_REQUIRED",
+        message: "1 field is invalid.",
         errors: [
           {
-            field: "Idempotency-Key",
+            field: "idempotency-key",
             location: "header",
             code: "REQUIRED",
-            message: "Idempotency-Key is required.",
+            message: "idempotency-key is required.",
           },
         ],
       }),
     );
     expect(error.errors[0].context).toEqual({});
-    expect(error.fieldErrors["Idempotency-Key"]).toBeDefined();
+    expect(error.fieldErrors).toEqual({ "idempotency-key": "idempotency-key is required." });
+    expect(error.message).toBe("1 field is invalid.");
+  });
+
+  it("makes a malformed body a form-level error, not a field error", () => {
+    const error = thrown(() =>
+      unpackEnvelope(400, {
+        ...validationFailed,
+        message: "1 field is invalid.",
+        errors: [
+          {
+            field: "body",
+            location: "body",
+            code: "MALFORMED_JSON",
+            message: "The request body is not valid JSON.",
+            context: {},
+          },
+        ],
+      }),
+    );
+    expect(error.code).toBe("VALIDATION_FAILED");
+    expect(error.message).toBe("The request body is not valid JSON.");
+    expect(error.fieldErrors).toEqual({});
+    expect(error.errors).toHaveLength(1);
+  });
+
+  it("keeps a body field named body that is not MALFORMED_JSON as a field error", () => {
+    const error = thrown(() =>
+      unpackEnvelope(400, {
+        ...validationFailed,
+        message: "1 field is invalid.",
+        errors: [
+          {
+            field: "body",
+            location: "body",
+            code: "REQUIRED",
+            message: "body is required.",
+            context: {},
+          },
+        ],
+      }),
+    );
+    expect(error.message).toBe("1 field is invalid.");
+    expect(error.fieldErrors).toEqual({ body: "body is required." });
+  });
+
+  it("passes the typed context keys through", () => {
+    const context = { min: 12, max: 128 };
+    const allowed = { allowed: ["PENDING", "PAID", "FAILED", "CANCELLED"] };
+    const decimals = { maxDecimals: 2 };
+    const error = thrown(() =>
+      unpackEnvelope(400, {
+        ...validationFailed,
+        message: "3 fields are invalid.",
+        errors: [
+          { field: "password", location: "body", code: "TOO_SHORT", message: "password must be at least 12 characters.", context },
+          { field: "status", location: "query", code: "INVALID_VALUE", message: "status must be one of PENDING, PAID, FAILED, CANCELLED.", context: allowed },
+          { field: "amount", location: "body", code: "TOO_MANY_DECIMALS", message: "amount can have at most 2 decimal places.", context: decimals },
+        ],
+      }),
+    );
+    expect(error.errors.map((e) => e.context)).toEqual([context, allowed, decimals]);
+    expect(error.errors[1].context.allowed).toContain("PAID");
+    expect(error.errors[2].context.maxDecimals).toBe(2);
   });
 });
 

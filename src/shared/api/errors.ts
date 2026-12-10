@@ -23,34 +23,56 @@ type ApiErrorInit = {
   cause?: unknown;
 };
 
-/** An `error: true` envelope, or a failure to get one. Switch on `code`; show `message` as is. */
+/**
+ * True for the error the API reports when the request body is missing, not JSON or not an object:
+ * field `body`, location `body`, code MALFORMED_JSON. It concerns the whole form, not one input.
+ */
+export function isBodyError(error: FieldError): boolean {
+  return error.field === "body" && error.location === "body" && error.code === "MALFORMED_JSON";
+}
+
+/**
+ * An `error: true` envelope, or a failure to get one. Switch on `code`; show `message` as is.
+ *
+ * When the API reports a malformed body, that field error's message becomes `message` (the
+ * form-level error) and it is left out of `fieldErrors`, which only holds per-input errors.
+ */
 export class ApiError extends Error {
   /** HTTP status; 0 when no response arrived. */
   readonly status: number;
   readonly code: ApiErrorCode;
   /** The envelope's `errors[]` as sent. */
   readonly errors: FieldError[];
-  /** First message per field, for showing under form inputs. */
+  /** Per-input messages keyed by `field` exactly as the API sends it ("amount", "idempotency-key"). */
   readonly fieldErrors: Record<string, string>;
   /** `meta.requestId` (or the id we sent), shown in small text on error states. */
   readonly requestId: string | null;
 
   constructor(init: ApiErrorInit) {
-    super(init.message, init.cause === undefined ? undefined : { cause: init.cause });
+    const errors = init.errors ?? [];
+    const bodyError = errors.find(isBodyError);
+    super(
+      bodyError ? bodyError.message : init.message,
+      init.cause === undefined ? undefined : { cause: init.cause },
+    );
     this.name = "ApiError";
     this.status = init.status;
     this.code = init.code;
-    this.errors = init.errors ?? [];
-    this.fieldErrors = toFieldErrors(this.errors);
+    this.errors = errors;
+    this.fieldErrors = toFieldErrors(errors);
     this.requestId = init.requestId ?? null;
   }
 }
 
-/** Keeps the first message for each field, keyed by the field name ("amount", "email"). */
+/**
+ * Per-input messages keyed by `field` exactly as sent (no case or name mapping, never matched on
+ * message text). The contract sends each field at most once; should a field repeat, the first
+ * message wins. The malformed-body error is left out: it is a form-level error.
+ */
 export function toFieldErrors(errors: FieldError[]): Record<string, string> {
   const result: Record<string, string> = {};
   for (const error of errors) {
-    if (!(error.field in result)) {
+    if (!isBodyError(error) && !Object.hasOwn(result, error.field)) {
       result[error.field] = error.message;
     }
   }

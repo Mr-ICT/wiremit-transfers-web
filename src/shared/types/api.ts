@@ -49,14 +49,30 @@ export type FieldErrorCode =
 
 export type FieldErrorLocation = "body" | "query" | "path" | "header";
 
+/** Limits behind a field error. Every key is optional; `{}` when there are none. */
+export type FieldErrorContext = {
+  /** Lower bound of a range or of a length, e.g. "10.00" or 12. */
+  min?: string | number;
+  /** Upper bound of a range or of a length, e.g. "1000.00" or 128. */
+  max?: string | number;
+  /** Most decimal places allowed, e.g. 2. */
+  maxDecimals?: number;
+  /** Accepted values of an enum, e.g. ["PENDING", "PAID", "FAILED", "CANCELLED"]. */
+  allowed?: string[];
+};
+
 export type FieldError = {
-  /** "amount", "recipientId", "Idempotency-Key" */
+  /**
+   * The field exactly as sent: "amount", "recipientId"; header names lower-case
+   * ("idempotency-key"); "body" when the body is missing, not JSON or not an object.
+   * Each field appears at most once.
+   */
   field: string;
   location: FieldErrorLocation;
   code: FieldErrorCode;
+  /** Starts with the field name, e.g. "amount must be between 10.00 and 1000.00 USD." */
   message: string;
-  /** Limits behind the error, e.g. { min: "10.00", max: "1000.00" }. */
-  context: Record<string, unknown>;
+  context: FieldErrorContext;
 };
 
 export type Meta = {

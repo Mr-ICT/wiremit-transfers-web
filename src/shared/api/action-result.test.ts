@@ -78,3 +78,28 @@ describe("actionError", () => {
     expect(() => actionError(missing)).toThrow();
   });
 });
+
+describe("actionError with a malformed body", () => {
+  it("shows the body error as the form message with no field errors", () => {
+    const error = new ApiError({
+      status: 400,
+      code: "VALIDATION_FAILED",
+      message: "1 field is invalid.",
+      errors: [
+        {
+          field: "body",
+          location: "body",
+          code: "MALFORMED_JSON",
+          message: "The request body is not valid JSON.",
+          context: {},
+        },
+      ],
+    });
+    expect(actionError(error)).toEqual({
+      ok: false,
+      code: "VALIDATION_FAILED",
+      message: "The request body is not valid JSON.",
+      fieldErrors: {},
+    });
+  });
+});

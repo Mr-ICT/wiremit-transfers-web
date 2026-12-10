@@ -131,6 +131,6 @@ function toFieldError(error: z.infer<typeof fieldErrorSchema>): FieldError {
     location: error.location as FieldError["location"],
     code: error.code as FieldError["code"],
     message: error.message,
-    context: error.context ?? {},
+    context: (error.context ?? {}) as FieldError["context"],
   };
 }
