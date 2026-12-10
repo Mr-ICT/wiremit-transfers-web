@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { toast } from "sonner";
@@ -63,41 +63,45 @@ export function SendMoneyForm({
     defaultValues: { recipientId: "", amount: "" },
   });
 
-  const selectedRecipient = recipients.find((r) => r.id === form.watch("recipientId"));
-  const amount = form.watch("amount");
+  const watchedRecipientId = useWatch({ control: form.control, name: "recipientId" });
+  const amount = useWatch({ control: form.control, name: "amount" });
+  const selectedRecipient = recipients.find((r) => r.id === watchedRecipientId);
 
-  const fetchQuote = useCallback(
-    (amt: string) => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-      if (!amt || !/^\d+(\.\d{1,2})?$/.test(amt)) {
-        setQuote(null);
-        return;
-      }
-      const n = parseFloat(amt);
-      if (n < 10 || n > 1000) {
-        setQuote(null);
-        return;
-      }
-      setQuoteLoading(true);
-      debounceRef.current = setTimeout(async () => {
-        const result = await getQuoteAction(amt);
-        if (result.ok) {
-          setQuote(result.data);
-        } else {
-          setQuote(null);
-        }
-        setQuoteLoading(false);
-      }, 300);
-    },
-    [],
-  );
-
+  /* eslint-disable react-hooks/set-state-in-effect -- debounced async fetch */
   useEffect(() => {
-    fetchQuote(amount);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+
+    if (!amount || !/^\d+(\.\d{1,2})?$/.test(amount)) {
+      setQuote(null);
+      setQuoteLoading(false);
+      return;
+    }
+    const n = parseFloat(amount);
+    if (n < 10 || n > 1000) {
+      setQuote(null);
+      setQuoteLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setQuoteLoading(true);
+    debounceRef.current = setTimeout(async () => {
+      const result = await getQuoteAction(amount);
+      if (cancelled) return;
+      if (result.ok) {
+        setQuote(result.data);
+      } else {
+        setQuote(null);
+      }
+      setQuoteLoading(false);
+    }, 300);
+
     return () => {
+      cancelled = true;
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [amount, fetchQuote]);
+  }, [amount]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const filteredRecipients = recipientSearch
     ? recipients.filter((r) =>

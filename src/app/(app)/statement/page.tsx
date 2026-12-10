@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+export const instant = false;
+
 import { getWalletEntries, EntryList } from "@/features/reporting";
 import { getWallet } from "@/features/wallets";
 import { MoneyText } from "@/shared/components/money-text";

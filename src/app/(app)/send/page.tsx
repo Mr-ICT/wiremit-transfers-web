@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+export const instant = false;
+
 import { getRecipients } from "@/features/recipients";
 import { SendMoneyForm } from "@/features/transfers";
 import { getWallet } from "@/features/wallets";

@@ -7,12 +7,7 @@ import { AppShell } from "./app-shell";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const token = await requireSession();
-
-  const [meRes, walletRes] = await Promise.all([
-    apiGet<Customer>("/me", { token }),
-    null as null,
-  ]);
-
+  const meRes = await apiGet<Customer>("/me", { token });
   const customer = meRes.data;
 
   let balance = customer.balance;

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+export const instant = false;
+
 import { getTransfer, getTransferEvents, TransferDetail } from "@/features/transfers";
 import { apiGet } from "@/shared/api/http-client";
 import { ApiError } from "@/shared/api/errors";

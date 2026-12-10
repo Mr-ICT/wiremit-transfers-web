@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Send } from "lucide-react";
 
+export const instant = false;
+
 import { getMonthlySummary } from "@/features/reporting";
 import { getTransfers, TransferRow } from "@/features/transfers";
 import { getWallet } from "@/features/wallets";

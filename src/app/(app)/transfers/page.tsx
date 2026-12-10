@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+export const instant = false;
+
 import { getTransfers, TransferList } from "@/features/transfers";
 import { PageHeader } from "@/shared/components/page-header";
 import { apiGet } from "@/shared/api/http-client";
