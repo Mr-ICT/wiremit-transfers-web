@@ -221,7 +221,7 @@ importers:
         version: 10.4.2
       '@testing-library/jest-dom':
         specifier: 8.0.0
-        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)))
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -236,7 +236,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 6.3.1(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0))
       eslint:
         specifier: 10.16.0
         version: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -249,15 +249,9 @@ importers:
       eslint-plugin-boundaries:
         specifier: 7.4.5
         version: 7.4.5(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      husky:
-        specifier: 9.1.7
-        version: 9.1.7
       jsdom:
         specifier: 31.0.1
         version: 31.0.1
-      lint-staged:
-        specifier: 17.7.0
-        version: 17.7.0
       prettier:
         specifier: 3.10.2
         version: 3.10.2
@@ -269,7 +263,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0))
 
 packages:
 
@@ -2839,11 +2833,6 @@ packages:
     resolution: {integrity: sha512-eKCa6bwnJhvxj14kZk5NCPc6Hb6BdsU9DZcOnmQKSnO1VKrfV0zCvtttPZUsBvjmNDn8rpcJfpwSYnHBjc95MQ==}
     engines: {node: '>=18.18.0'}
 
-  husky@9.1.7:
-    resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
-    engines: {node: '>=18'}
-    hasBin: true
-
   ignore@5.3.2:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
@@ -3282,11 +3271,6 @@ packages:
   lightningcss@1.33.0:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
-
-  lint-staged@17.7.0:
-    resolution: {integrity: sha512-Sd6NxkMgy7tSRicpCTSUWxnE6gIdAdaZvHGqo/AVlhkosx5YbN+TGAY5Vz8qMn/4KKTceXRQidrkYd6paMybRw==}
-    engines: {node: '>=22.22.1'}
-    hasBin: true
 
   locate-path@3.0.0:
     resolution: {integrity: sha512-7AO748wWnIhNqAuaty2ZWHkQHRSNfPVIsPIfwEOWO22AmaoVrWavlOcMR5nzTLNYvp36X220/maaRsrec1G65A==}
@@ -3852,10 +3836,6 @@ packages:
     resolution: {integrity: sha512-eLoXW/DHyl62zxY4SCaIgnRhuMr6ri4juEYARS8E6sCEqzKpOiE521Ucofdx+KnDZl5xmvGYaaKCk5FEOxJCoQ==}
     engines: {node: '>= 0.4'}
 
-  string-argv@0.4.0:
-    resolution: {integrity: sha512-UOtaksJ3SK3KLHba2i9I27fvuZNfBlImDP5wKsCOxCDMRDNxlipCe8rmnUAaDpqlQ93upnA0SzF2pjWhttozSA==}
-    engines: {node: '>=16.20.0'}
-
   string-width@7.2.0:
     resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
     engines: {node: '>=18'}
@@ -4255,11 +4235,6 @@ packages:
 
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
-
-  yaml@2.9.1:
-    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
-    engines: {node: '>= 14.6'}
-    hasBin: true
 
   yocto-queue@0.1.0:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
@@ -5756,7 +5731,7 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/jest-dom@8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@testing-library/jest-dom@8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)))':
     dependencies:
       '@adobe/css-tools': 4.5.0
       '@testing-library/dom': 10.4.2
@@ -5766,7 +5741,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -5973,19 +5948,19 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@22.20.7)(jiti@2.7.0)
 
-  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@22.20.7)(jiti@2.7.0)
 
   '@vitest/spy@5.1.2': {}
 
@@ -6975,8 +6950,6 @@ snapshots:
 
   human-signals@8.0.1: {}
 
-  husky@9.1.7: {}
-
   ignore@5.3.2: {}
 
   ignore@7.0.17: {}
@@ -7343,14 +7316,6 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
-
-  lint-staged@17.7.0:
-    dependencies:
-      picomatch: 4.0.7
-      string-argv: 0.4.0
-      tinyexec: 1.5.1
-    optionalDependencies:
-      yaml: 2.9.1
 
   locate-path@3.0.0:
     dependencies:
@@ -8054,8 +8019,6 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
-  string-argv@0.4.0: {}
-
   string-width@7.2.0:
     dependencies:
       emoji-regex: 10.6.0
@@ -8338,7 +8301,7 @@ snapshots:
 
   validate-npm-package-name@7.0.2: {}
 
-  vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1):
+  vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -8350,12 +8313,11 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
-      yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@22.20.7)(jiti@2.7.0))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -8366,7 +8328,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@22.20.7)(jiti@2.7.0)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 22.20.7
@@ -8455,9 +8417,6 @@ snapshots:
   xmlchars@2.2.0: {}
 
   yallist@3.1.1: {}
-
-  yaml@2.9.1:
-    optional: true
 
   yocto-queue@0.1.0: {}
 

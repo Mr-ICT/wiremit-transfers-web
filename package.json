@@ -15,8 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "prepare": "husky"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
@@ -42,9 +41,7 @@
     "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-boundaries": "7.4.5",
-    "husky": "9.1.7",
     "jsdom": "31.0.1",
-    "lint-staged": "17.7.0",
     "prettier": "3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
