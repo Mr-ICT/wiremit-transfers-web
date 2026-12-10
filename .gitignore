@@ -46,3 +46,7 @@ pnpm-debug.log*
 *.pem
 .DS_Store
 Thumbs.db
+
+# --- Agent instruction files written by tooling (local only) ---
+AGENTS.md
+**/AGENTS.md
